@@ -43,7 +43,7 @@ static class Meldungen {
    key.SetValue("","\""+F.Application.ExecutablePath+"\" /benachrichtigung");
   }
   using(var key=Registry.CurrentUser.CreateSubKey(@"Software\Classes\AppUserModelId\"+AppId)){
-   key.SetValue("DisplayName","Tageskalender");
+   key.SetValue("DisplayName","Taskbar Calendar");
    key.SetValue("IconUri",icon);
    key.SetValue("IconBackgroundColor","0");
    key.SetValue("CustomActivator",id);

@@ -1,24 +1,47 @@
-# Tageskalender
-
-Click the Windows 10 taskbar clock to see your day. Pick a date to add an event, set reminders or check what’s coming up. Your calendar stays on your PC.
-
-**[Download Tageskalender 1.5.0 for Windows 10 x64](https://raw.githubusercontent.com/BarracudaBits/windows-taskbar-calendar/main/downloads/Tageskalender-1.5.0-win-x64.zip)** · [Getting started](#getting-started) · [Build from source](#build-from-source) · [MIT license](LICENSE)
+<p align="center">
+  <img src="src/Kalender.png" width="88" alt="">
+</p>
+<h1 align="center">Taskbar Calendar</h1>
+<p align="center">Click the Windows 10 clock to see your day, add an event or set a reminder.</p>
+<p align="center">
+  <a href="https://github.com/BarracudaBits/windows-taskbar-calendar/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/BarracudaBits/windows-taskbar-calendar?style=flat-square&color=087e87"></a>
+  <img alt="Windows 10 x64" src="https://img.shields.io/badge/Windows_10-x64-1675bf?style=flat-square">
+  <img alt="English and German" src="https://img.shields.io/badge/Language-EN_%2F_DE-486581?style=flat-square">
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-087e87?style=flat-square"></a>
+</p>
+<p align="center">
+  <strong><a href="https://github.com/BarracudaBits/windows-taskbar-calendar/releases/download/v1.5.1/TaskbarCalendar-1.5.1-win-x64.zip">Download for Windows 10 x64 ↓</a></strong>
+  &nbsp; · &nbsp; <a href="https://github.com/BarracudaBits/windows-taskbar-calendar/releases">Release notes</a>
+  &nbsp; · &nbsp; <a href="#getting-started">Quick start</a>
+  &nbsp; · &nbsp; <a href="#build-from-source">Build from source</a>
+</p>
 
 <p align="center">
-  <img src="docs/calendar.png" width="38%" alt="December calendar with today's agenda below the month">
-  &nbsp;
-  <img src="docs/editor.png" width="57%" alt="Editing a weekly project meeting with reminders one hour and fifteen minutes before it starts">
+  <img src="docs/calendar.png" width="36%" alt="December calendar with today's agenda below the month">
+  &nbsp;&nbsp;
+  <img src="docs/editor.png" width="54%" alt="A weekly project meeting with reminders one hour and fifteen minutes before it starts">
 </p>
+
+| At a glance | On your schedule | On your PC |
+| :--- | :--- | :--- |
+| Colored dots mark busy days. Select a date to see its agenda. | Repeat events and pick several desktop or email reminders. | Keep events locally. No account or cloud sync is required. |
 
 ## Getting started
 
-1. Extract the ZIP to a folder you want to keep. Run **Kalender.exe**. The app requires .NET Framework 4.8 and the executable is unsigned.
-2. Left-click the taskbar clock. Select a day and press **Ctrl+N** or click **+**. Enter a title and press **Ctrl+Enter** to save.
-3. Press **Esc** or click outside the calendar to hide it. The app keeps running for reminders.
+1. **Extract the ZIP** to a folder you want to keep. Run **TaskbarCalendar.exe**. The app requires .NET Framework 4.8 and the executable is unsigned.
+2. **Click the taskbar clock** and select a day. Press <kbd>Ctrl</kbd> + <kbd>N</kbd> or click **+**. Enter a title and press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to save.
+3. **Press <kbd>Esc</kbd>** or click outside the calendar to hide it. The app keeps running for reminders.
 
-**Run Kalender.exe again** to open the management menu, even if clock integration is disabled. There is no separate tray icon. Choose **Quit calendar** to restore the usual Windows clock behavior. Startup at sign-in is optional. Disable it before moving the executable, then enable it again from the new location.
+> [!TIP]
+> **Upgrading from 1.5.0 or earlier?** Disable startup at sign-in in the old app and quit it. Start **TaskbarCalendar.exe** and re-enable startup if desired. Your existing calendar and settings stay in place.
 
-The app follows the Windows display language at launch. German uses `DD.MM.YYYY`. English is the default for all other languages and uses `YYYY-MM-DD`. Both use a Monday-first week and a 24-hour clock.
+<img align="right" width="210" src="docs/menu.png" alt="Taskbar Calendar menu with Open calendar, New event, Settings and Quit calendar">
+
+**Run TaskbarCalendar.exe again** to open the management menu. This works even when clock integration is disabled. There is no separate tray icon. Choose **Quit calendar** to restore the usual Windows clock behavior.
+
+The interface follows the Windows display language at launch. German uses `DD.MM.YYYY`. Other languages use English and `YYYY-MM-DD`. Both use a Monday-first week and a 24-hour clock.
+
+<br clear="right">
 
 <details>
 <summary>Verify the downloaded ZIP</summary>
@@ -26,10 +49,10 @@ The app follows the Windows display language at launch. German uses `DD.MM.YYYY`
 Run this command in PowerShell from the download folder.
 
 ```powershell
-Get-FileHash .\Tageskalender-1.5.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\TaskbarCalendar-1.5.1-win-x64.zip -Algorithm SHA256
 ```
 
-Expected SHA-256 `6b094163ed00c7bdfee31baf026ea193eafe8668af2f0dab73a83d1cb2392b23`
+Expected SHA-256 `ea42abdad736f9abd1469a3a91d0fa92b4e0524c1fcbb87654cc9bb6661091f2`
 
 </details>
 
@@ -43,7 +66,7 @@ Expected SHA-256 `6b094163ed00c7bdfee31baf026ea193eafe8668af2f0dab73a83d1cb2392b
 | Schedule an overnight event | Set the end time earlier than the start |
 | Repeat an event | Choose daily, weekly, monthly or yearly and an optional inclusive end date |
 
-Colored dots mark event dates. Click an event to edit or delete it. **Changes to recurring events apply to the entire series.** Dates that do not exist, such as April 31, are skipped.
+Click an event to edit or delete it. **Changes to recurring events apply to the entire series.** Dates that do not exist, such as April 31, are skipped.
 
 ## Reminders
 
@@ -76,12 +99,12 @@ On Windows 10 x64 with .NET Framework 4.8, close any running copy of the build o
 powershell.exe -NoProfile -File .\src\Build.ps1
 ```
 
-The build produces `src\Kalender.exe`. To render the sample screens and run the self-tests in isolated folders, run the following from the repository root.
+The build produces `src\TaskbarCalendar.exe`. To render the sample screens and run the self-tests in isolated folders, run the following from the repository root.
 
 ```powershell
 foreach ($language in 'en', 'de') {
     $folder = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
-    Start-Process -FilePath (Resolve-Path .\src\Kalender.exe) -WorkingDirectory $folder.FullName -ArgumentList '/test', "/$language" -Wait
+    Start-Process -FilePath (Resolve-Path .\src\TaskbarCalendar.exe) -WorkingDirectory $folder.FullName -ArgumentList '/test', "/$language" -Wait
     Get-Content (Join-Path $folder.FullName 'test.log')
 }
 ```

@@ -21,7 +21,10 @@ using Microsoft.Win32;
 using F=System.Windows.Forms;
 
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
-[assembly: System.Reflection.AssemblyFileVersion("1.5.0.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.5.1.0")]
+
+[assembly: System.Reflection.AssemblyProduct("Taskbar Calendar")]
+[assembly: System.Reflection.AssemblyTitle("Taskbar Calendar")]
 
 public class Termin {
  public string Id=Guid.NewGuid().ToString("N"),Titel="",Ort="",Notiz="",Minuten="15";
@@ -233,7 +236,7 @@ class Kalender : Window {
   Foreground=fg;Background=bg;
  }
  public Kalender(Daten daten){
-  db=daten;Title="Tageskalender";WindowStyle=WindowStyle.None;ResizeMode=ResizeMode.NoResize;
+  db=daten;Title="Taskbar Calendar";WindowStyle=WindowStyle.None;ResizeMode=ResizeMode.NoResize;
   ShowInTaskbar=false;Topmost=true;Width=362;FontFamily=new FontFamily("Segoe UI");FontSize=14;UseLayoutRounding=true;
   TextOptions.SetTextFormattingMode(this,TextFormattingMode.Ideal);
   TextOptions.SetTextRenderingMode(this,TextRenderingMode.Grayscale);
@@ -343,7 +346,7 @@ class Kalender : Window {
   dialog=true;try{w.ShowDialog();}finally{dialog=false;if(IsVisible){Activate();Zeigen();}}
  }
  static StackPanel Reihe(Panel p){var r=Row();p.Children.Add(r);return r;}
- static void Fehler(Window w,Exception e){MessageBox.Show(w,e.Message,"Tageskalender",MessageBoxButton.OK,MessageBoxImage.Warning);}
+ static void Fehler(Window w,Exception e){MessageBox.Show(w,e.Message,"Taskbar Calendar",MessageBoxButton.OK,MessageBoxImage.Warning);}
  class Editor {
   readonly Kalender app;
   readonly Termin alt;
@@ -375,7 +378,7 @@ class Kalender : Window {
    var x=vorlage;
    bool light=app.hell;
    page=DialogSeite("Termin.xaml",light,app.akzent);
-   w=new Window{Title="Tageskalender",Width=644,MinWidth=594,MinHeight=350,MaxHeight=SystemParameters.WorkArea.Height-8,
+   w=new Window{Title="Taskbar Calendar",Width=644,MinWidth=594,MinHeight=350,MaxHeight=SystemParameters.WorkArea.Height-8,
     SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterScreen,UseLayoutRounding=true,
     Background=Farbe("Page"),ShowInTaskbar=false,Topmost=true,ResizeMode=ResizeMode.CanResize,Content=page};
    if(app.IsVisible)w.Owner=app;
@@ -427,7 +430,7 @@ class Kalender : Window {
    Auswahl();
    var del=Get<Button>("Delete");del.Visibility=Sicht(old!=null);del.Content=x.Serie>0?UiText.Pick("Serie löschen", "Delete series"):UiText.Pick("Löschen", "Delete");
    del.Click+=delegate{
-    if(MessageBox.Show(w,x.Serie>0?UiText.Pick("Gesamte Serie löschen?", "Delete the entire series?"):UiText.Pick("Termin löschen?", "Delete this event?"),"Tageskalender",MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes)
+    if(MessageBox.Show(w,x.Serie>0?UiText.Pick("Gesamte Serie löschen?", "Delete the entire series?"):UiText.Pick("Termin löschen?", "Delete this event?"),"Taskbar Calendar",MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes)
      try{Commit(null);}catch(Exception ex){Fehler(w,ex);}
    };
    Get<Button>("Save").Click+=delegate{Speichern();};
@@ -615,7 +618,7 @@ class Kalender : Window {
   void Speichern(){
    try{
     var t=Lesen();if(t==null)return;
-    if(alt!=null&&alt.Serie>0&&t.Serie==0&&MessageBox.Show(w,UiText.Pick("Die gesamte Serie durch einen einzelnen Termin ersetzen?", "Replace the entire series with a single event?"),"Tageskalender",MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes)return;
+    if(alt!=null&&alt.Serie>0&&t.Serie==0&&MessageBox.Show(w,UiText.Pick("Die gesamte Serie durch einen einzelnen Termin ersetzen?", "Replace the entire series with a single event?"),"Taskbar Calendar",MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)!=MessageBoxResult.Yes)return;
     Commit(t);
    }catch(Exception e){Fehler(w,e);}
   }
@@ -679,7 +682,7 @@ class Kalender : Window {
   Farben();
   bool light=hell;
   var p=EinstellungenAnsicht(s,db.Uhr,autorun,light,akzent);
-  var w=new Window{Title="Tageskalender",Width=570,MinWidth=510,MinHeight=340,MaxHeight=SystemParameters.WorkArea.Height-8,
+  var w=new Window{Title="Taskbar Calendar",Width=570,MinWidth=510,MinHeight=340,MaxHeight=SystemParameters.WorkArea.Height-8,
    SizeToContent=SizeToContent.Height,WindowStartupLocation=WindowStartupLocation.CenterScreen,UseLayoutRounding=true,
    Background=(Brush)p.Resources["Page"],ShowInTaskbar=false,Topmost=true,ResizeMode=ResizeMode.CanResize,Content=p};
   if(IsVisible)w.Owner=this;
@@ -710,7 +713,7 @@ class Kalender : Window {
   ((Button)p.FindName("Test")).Click+=delegate{
    try{
     var post=read();if(!post.Bereit)throw new Exception(UiText.Pick("SMTP-Daten fehlen.", "Enter your SMTP settings first."));
-    if(MessageBox.Show(w,UiText.Pick("Testmail an ", "Send a test email to ")+post.An+UiText.Pick(" senden?", "?"),"Tageskalender",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
+    if(MessageBox.Show(w,UiText.Pick("Testmail an ", "Send a test email to ")+post.An+UiText.Pick(" senden?", "?"),"Taskbar Calendar",MessageBoxButton.YesNo)!=MessageBoxResult.Yes)return;
     w.IsEnabled=false;ThreadPool.QueueUserWorkItem(delegate{
      string msg=UiText.Pick("Testmail an den SMTP-Server übergeben.", "Test email submitted to the SMTP server.");
      try{post.Senden(TerminMail.Beispiel());}catch(Exception e){msg=Post.Fehlertext(e);}
@@ -743,7 +746,7 @@ class Kalender : Window {
   if(systemFehler)return;
   systemFehler=true;
   MessageBox.Show(UiText.Pick("Windows kann derzeit keine Kalendererinnerung anzeigen.\n", "Windows cannot display a calendar reminder right now.\n")+Post.Fehlertext(e)+
-    UiText.Pick("\n\nBitte unter Einstellungen → System → Benachrichtigungen und Aktionen prüfen.", "\n\nCheck Settings → System → Notifications & actions."),"Tageskalender",MessageBoxButton.OK,MessageBoxImage.Warning);
+    UiText.Pick("\n\nBitte unter Einstellungen → System → Benachrichtigungen und Aktionen prüfen.", "\n\nCheck Settings → System → Notifications & actions."),"Taskbar Calendar",MessageBoxButton.OK,MessageBoxImage.Warning);
  }
  void Erinnern(Alarm h){
   try{
@@ -776,7 +779,7 @@ class Kalender : Window {
      else{
       mail.Versuche++;mail.Wann=DateTime.Now.AddMinutes(5);
       if(mail.Versuche>=5)mail.Fertig=true;
-      if(mail.Versuche==1||mail.Fertig)MessageBox.Show((mail.Fertig?UiText.Pick("Versand nach 5 Versuchen beendet. ", "Stopped after 5 attempts. "):UiText.Pick("Neuer Versuch in 5 Minuten. ", "Retrying in 5 minutes. "))+error,UiText.Pick("Tageskalender · E-Mail fehlgeschlagen", "Tageskalender · Email failed"),MessageBoxButton.OK,MessageBoxImage.Warning);
+      if(mail.Versuche==1||mail.Fertig)MessageBox.Show((mail.Fertig?UiText.Pick("Versand nach 5 Versuchen beendet. ", "Stopped after 5 attempts. "):UiText.Pick("Neuer Versuch in 5 Minuten. ", "Retrying in 5 minutes. "))+error,UiText.Pick("Taskbar Calendar · E-Mail fehlgeschlagen", "Taskbar Calendar · Email failed"),MessageBoxButton.OK,MessageBoxImage.Warning);
      }
      Save();
     }));
@@ -812,7 +815,7 @@ class Kalender : Window {
  }
  StackPanel MenueInhalt(){
   var p=new StackPanel{Margin=M(4,4)};
-  var titel=T("Tageskalender",13,muted);titel.Margin=new Thickness(13,5,0,8);p.Children.Add(titel);
+  var titel=T("Taskbar Calendar",13,muted);titel.Margin=new Thickness(13,5,0,8);p.Children.Add(titel);
   Action<string,string,Action> punkt=(zeichen,name,aktion)=>{
    var r=Row();r.Width=198;
    var icon=T(zeichen,15);icon.FontFamily=new FontFamily("Segoe MDL2 Assets");icon.Width=30;
@@ -836,7 +839,7 @@ class Kalender : Window {
   if(IsVisible)Hide();
   Farben();
   if(verwaltung==null){
-   verwaltung=new Window{Title=UiText.Pick("Tageskalender verwalten", "Manage Tageskalender"),WindowStyle=WindowStyle.None,ResizeMode=ResizeMode.NoResize,
+   verwaltung=new Window{Title=UiText.Pick("Taskbar Calendar verwalten", "Manage Taskbar Calendar"),WindowStyle=WindowStyle.None,ResizeMode=ResizeMode.NoResize,
     ShowInTaskbar=false,Topmost=true,Width=232,Height=190,FontFamily=FontFamily,UseLayoutRounding=true};
    verwaltung.Deactivated+=delegate{Schliessen();};
    verwaltung.PreviewKeyDown+=(s,e)=>{if(e.Key==Key.Escape)Schliessen();};
@@ -864,7 +867,7 @@ class Kalender : Window {
    if(File.ReadAllLines(config).Any(l=>l.Trim()=="Disabled=1"))return;
    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe,"-tray-only"){
     WorkingDirectory=dir,UseShellExecute=false,WindowStyle=System.Diagnostics.ProcessWindowStyle.Hidden});
-  }catch(Exception e){MessageBox.Show(UiText.Pick("Windhawk konnte nicht gestartet werden. Verwaltung über Kalender.exe öffnen.\n", "Could not start Windhawk. Open Kalender.exe to manage the calendar.\n")+e.Message);}
+  }catch(Exception e){MessageBox.Show(UiText.Pick("Windhawk konnte nicht gestartet werden. Verwaltung über TaskbarCalendar.exe öffnen.\n", "Could not start Windhawk. Open TaskbarCalendar.exe to manage the calendar.\n")+e.Message);}
  }
  public void Start(bool still,EventWaitHandle signal){
   WindowsStart();
@@ -876,7 +879,7 @@ class Kalender : Window {
   Verbinden(2,Settings);
   Verbinden(3,Beenden);
   MenueDienst();
-  hook.Fehler=()=>Dispatcher.BeginInvoke(new Action(()=>{MessageBox.Show(UiText.Pick("Uhr nicht erreichbar. Zum Verwalten Kalender.exe erneut öffnen.", "Clock unavailable. Run Kalender.exe again to manage the calendar."));Direkt();}));
+  hook.Fehler=()=>Dispatcher.BeginInvoke(new Action(()=>{MessageBox.Show(UiText.Pick("Uhr nicht erreichbar. Zum Verwalten TaskbarCalendar.exe erneut öffnen.", "Clock unavailable. Run TaskbarCalendar.exe again to manage the calendar."));Direkt();}));
   hook.Start();
   var timer=new DispatcherTimer{Interval=TimeSpan.FromSeconds(1)};timer.Tick+=delegate{Tick();};timer.Start();
   if(!still)Toggle();
@@ -1007,7 +1010,7 @@ class Kalender : Window {
    var app=new Application{ShutdownMode=ShutdownMode.OnExplicitShutdown};
    if(test){Test();return;}
    if(args.Length==1&&args[0]=="/infotest"){
-    var probe=new Alarm{Titel="Tageskalender",Text=UiText.Pick("Test der Windows-Benachrichtigungen", "Windows notification test")};
+    var probe=new Alarm{Titel="Taskbar Calendar",Text=UiText.Pick("Test der Windows-Benachrichtigungen", "Windows notification test")};
     try{
      Meldungen.Anzeigen(probe,true);
      for(int i=0;i<30&&!Meldungen.ImCenter(probe.Marke);i++)Thread.Sleep(200);
@@ -1023,7 +1026,7 @@ class Kalender : Window {
      var win=new Kalender(Daten.Lesen());win.Start(args.Contains("/still")||args.Contains("/benachrichtigung"),signal);app.Run();GC.KeepAlive(mutex);
     }
    }
-  }catch(Exception e){if(test)File.WriteAllText("test.log",e.ToString());else MessageBox.Show(Post.Fehlertext(e)+"\n\n"+e.TargetSite,"Tageskalender");}
+  }catch(Exception e){if(test)File.WriteAllText("test.log",e.ToString());else MessageBox.Show(Post.Fehlertext(e)+"\n\n"+e.TargetSite,"Taskbar Calendar");}
  }
 }
 

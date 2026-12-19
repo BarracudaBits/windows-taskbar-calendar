@@ -37,7 +37,7 @@ internal sealed class TerminMail {
    if(ende.Date>start.Date)zeit+=UiText.Pick(" (+1 Tag)", " (+1 day)");
   }
   string datum=start.ToString(UiText.Pick("dddd, d. MMMM yyyy", "dddd, MMMM d, yyyy"),De);
-  subject=test?UiText.Pick("Tageskalender · Testmail", "Tageskalender · Test email"):UiText.Pick("Erinnerung · ", "Reminder · ")+titel;
+  subject=test?UiText.Pick("Taskbar Calendar · Testmail", "Taskbar Calendar · Test email"):UiText.Pick("Erinnerung · ", "Reminder · ")+titel;
   string info=UiText.Pick("Der E-Mail-Versand funktioniert. Dieser Beispieltermin wurde nicht in deinen Kalender eingetragen.", "Email is working. This sample event was not added to your calendar.");
   text=(test?info+"\r\n\r\n":"")+titel+"\r\n"+datum+"\r\n"+zeit+(ort==""?"":UiText.Pick("\r\nOrt: ", "\r\nLocation: ")+ort);
   if(notiz.Length>0)text+=UiText.Pick("\r\n\r\nNotizen\r\n", "\r\n\r\nNotes\r\n")+notiz.Replace("\n","\r\n");
@@ -64,7 +64,7 @@ internal sealed class TerminMail {
  public MailMessage Erstellen(string von,string an){
   var msg=new MailMessage();
   try{
-   msg.From=new MailAddress(von,"Tageskalender",Encoding.UTF8);msg.To.Add(new MailAddress(an));
+   msg.From=new MailAddress(von,"Taskbar Calendar",Encoding.UTF8);msg.To.Add(new MailAddress(an));
    msg.SubjectEncoding=Encoding.UTF8;msg.Subject=subject;
    msg.AlternateViews.Add(AlternateView.CreateAlternateViewFromString(text,Encoding.UTF8,MediaTypeNames.Text.Plain));
    var view=AlternateView.CreateAlternateViewFromString(html,Encoding.UTF8,MediaTypeNames.Text.Html);

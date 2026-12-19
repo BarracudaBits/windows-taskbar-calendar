@@ -1,9 +1,9 @@
 ﻿// ==WindhawkMod==
 // @id              tageskalender
-// @name            Tageskalender
-// @description     Untermenü der Windows-10-Taskleistenuhr für den lokalen Tageskalender
-// @version         1.1.2
-// @author          Tageskalender
+// @name            Taskbar Calendar
+// @description     Add Taskbar Calendar commands to the Windows 10 clock menu
+// @version         1.1.3
+// @author          BarracudaBits
 // @include         explorer.exe
 // @architecture    x86-64
 // @compilerOptions -lcomctl32 -lgdi32 -ladvapi32
@@ -156,7 +156,7 @@ HMENU addCalendar(HMENU base){
     // Place immediately after Toolbars, before the first separator.
     UINT index=GetSubMenu(base,0)?1:0;
     if(!InsertMenuW(base,index,MF_BYPOSITION|MF_POPUP|MF_STRING,
-                    reinterpret_cast<UINT_PTR>(sub),L"Tageskalender")){
+                    reinterpret_cast<UINT_PTR>(sub),L"Taskbar Calendar")){
         DestroyMenu(sub);return nullptr;
     }
     return sub;
