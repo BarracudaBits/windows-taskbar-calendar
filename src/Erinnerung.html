@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>{{subject}}</title>
+<style>
+:root {color-scheme:light dark;supported-color-schemes:light dark}
+body,table,td {-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%}
+table {border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt}
+@media (prefers-color-scheme:dark) {
+ body,.back {background:#101A27!important}
+ .card {background:#1A293C!important;border-color:#304764!important}
+ .ink {color:#f5f7f9!important}
+ .dim {color:#B9CDE3!important}
+ .accent {color:#78CAFF!important}
+ .line {border-color:#364F6B!important}
+ .paper {background:#163C65!important;border-color:#24578B!important}
+ .test {background:#123B69!important;color:#C9E8FF!important}
+}
+@media only screen and (max-width:480px) {
+ .outer {padding:16px 10px!important}
+ .inside {padding-left:18px!important;padding-right:18px!important}
+ .title {font-size:25px!important;line-height:31px!important}
+ .date {font-size:16px!important;line-height:22px!important}
+ .hour {font-size:19px!important;line-height:26px!important}
+ .gap {padding-left:14px!important}
+ .brand {font-size:15px!important}
+ .label {font-size:10px!important;letter-spacing:1px!important}
+}
+</style>
+</head>
+<body class="back" style="margin:0;padding:0;background:#EEF5FC">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;mso-hide:all">{{preheader}}</div>
+<table role="presentation" width="100%" class="back" bgcolor="#EEF5FC" cellpadding="0" cellspacing="0" border="0">
+<tr><td class="outer" align="center" style="padding:34px 16px">
+<!--[if mso]><table role="presentation" width="560" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;table-layout:fixed">
+<tr><td bgcolor="#147CEC" style="height:5px;font-size:1px;line-height:5px;background:#147CEC;background-image:linear-gradient(100deg,#16BEFF,#147CEC 55%,#0052CE);border-radius:8px 8px 0 0">&nbsp;</td></tr>
+<tr><td class="card" bgcolor="#ffffff" style="border:1px solid #D7E5F4;border-top:none;border-radius:0 0 8px 8px;background:#ffffff">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td class="inside" style="padding:23px 30px 0">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td width="40" valign="middle"><img src="{{logo}}" alt="" width="32" height="32" style="display:block;border:0"></td>
+<td class="brand ink" valign="middle" style="font:600 17px/24px 'Segoe UI',Arial,sans-serif;color:#123562">Tageskalender</td>
+<td class="label accent" align="right" valign="middle" style="font:600 11px/16px 'Segoe UI',Arial,sans-serif;letter-spacing:1.6px;color:#0659BA">{{type}}</td></tr>
+</table></td></tr>
+{{notice}}
+<tr><td class="title ink inside" style="padding:24px 30px 22px;font:600 29px/36px 'Segoe UI',Arial,sans-serif;letter-spacing:-.4px;overflow-wrap:anywhere;word-break:break-word;color:#102D54">{{title}}</td></tr>
+<tr><td class="inside" style="padding:0 30px 26px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<tr><td width="72" valign="middle">
+<table role="presentation" width="72" cellpadding="0" cellspacing="0" border="0">
+<tr><td align="center" bgcolor="#0969D8" style="background:#0969D8;background-image:linear-gradient(110deg,#118FEE,#0052CE);color:white;border-radius:5px 5px 0 0;font:600 12px/24px 'Segoe UI',Arial,sans-serif;letter-spacing:1.3px">{{month}}</td></tr>
+<tr><td class="paper ink" align="center" bgcolor="#E3F3FF" style="background:#E3F3FF;color:#074A9E;font:600 32px/46px 'Segoe UI',Arial,sans-serif;border:1px solid #BCDEFB;border-top:none;border-radius:0 0 5px 5px">{{day}}</td></tr>
+</table></td>
+<td class="gap" valign="middle" style="padding-left:20px">
+<div class="date dim" style="font:400 16px/24px 'Segoe UI',Arial,sans-serif;color:#47627D">{{date}}</div>
+<div class="hour ink" style="padding-top:2px;font:600 22px/30px 'Segoe UI',Arial,sans-serif;color:#102D54">{{time}}</div>
+</td></tr>
+</table></td></tr>
+{{place}}
+{{notes}}
+</table></td></tr></table>
+<!--[if mso]></td></tr></table><![endif]-->
+</td></tr></table>
+</body></html>

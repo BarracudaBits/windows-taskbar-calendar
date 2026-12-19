@@ -1,0 +1,8 @@
+*.exe
+*.pdb
+*.log
+*.bak
+*.eml
+Kalender.xml
+/test/
+/START.txt
