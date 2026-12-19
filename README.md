@@ -4,7 +4,7 @@
 <h1 align="center">Taskbar Calendar</h1>
 <p align="center">Click the Windows 10 clock to see your day, add an event or set a reminder.</p>
 <p align="center">
-  <a href="https://github.com/BarracudaBits/windows-taskbar-calendar/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/BarracudaBits/windows-taskbar-calendar?style=flat-square&color=087e87"></a>
+  <a href="https://github.com/BarracudaBits/windows-taskbar-calendar/releases/tag/v1.5.1"><img alt="Release v1.5.1" src="https://img.shields.io/badge/release-v1.5.1-087e87?style=flat-square"></a>
   <img alt="Windows 10 x64" src="https://img.shields.io/badge/Windows_10-x64-1675bf?style=flat-square">
   <img alt="English and German" src="https://img.shields.io/badge/Language-EN_%2F_DE-486581?style=flat-square">
   <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-087e87?style=flat-square"></a>
@@ -17,9 +17,9 @@
 </p>
 
 <p align="center">
-  <img src="docs/calendar.png" width="36%" alt="December calendar with today's agenda below the month">
+  <a href="https://raw.githubusercontent.com/BarracudaBits/windows-taskbar-calendar/main/docs/calendar.png"><img src="docs/calendar.png" width="41%" alt="December calendar with today's agenda below the month"></a>
   &nbsp;&nbsp;
-  <img src="docs/editor.png" width="54%" alt="A weekly project meeting with reminders one hour and fifteen minutes before it starts">
+  <a href="https://raw.githubusercontent.com/BarracudaBits/windows-taskbar-calendar/main/docs/editor.png"><img src="docs/editor.png" width="49%" alt="A weekly project meeting with reminders one hour and fifteen minutes before it starts"></a>
 </p>
 
 | At a glance | On your schedule | On your PC |
