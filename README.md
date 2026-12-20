@@ -26,6 +26,8 @@
 | :--- | :--- | :--- |
 | Colored dots mark busy days. Select a date to see its agenda. | Repeat events and pick several desktop or email reminders. | Keep events locally. No account or cloud sync is required. |
 
+**AI-assisted development** · I used OpenAI Codex to add English language support to the calendar and write this guide.
+
 ## Getting started
 
 1. **Extract the ZIP** to a folder you want to keep. Run **TaskbarCalendar.exe**. The app requires .NET Framework 4.8 and the executable is unsigned.
